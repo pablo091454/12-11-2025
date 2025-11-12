@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Editar Producto</h2>
+<form action="{{ url_for('productos.editar', id=p.id) }}" method="post">
+    <label>Nombre</label><input type="text" name="nombre" value="{{ p.nombre }}" required>
+    <label>Precio</label><input type="number" name="precio" step="0.01" value="{{ p.precio }}" required>
+    <label>Stock</label><input type="number" name="stock" step="1" min="0" value="{{ p.stock }}" required>
+    <label>Activo</label><input type="checkbox" name="activo" {% if p.activo %}checked{% endif %}>
+    <button class="btn btn-success" type="submit">Actualizar</button>
+</form>
+{% endblock %}
